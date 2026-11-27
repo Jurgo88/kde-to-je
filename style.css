@@ -264,3 +264,50 @@ a { color: var(--cyan); }
   .btn-install span { display: none; }
   .btn-install { padding: 8px; }
 }
+
+/* ---------- v3: jazyk, sprievodca ---------- */
+.btn-lang {
+  margin-left: auto; border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 8px; padding: 8px 10px; font-weight: 700; font-size: 14px; min-width: 44px;
+}
+.btn-install { margin-left: auto; }
+.btn-install:not([hidden]) + .btn-lang { margin-left: 0; }
+.btn-lang + .btn-icon { margin-left: 0; }
+
+.trail-card { flex-wrap: wrap; }
+.trail-txt { flex: 1; min-width: 0; }
+.btn-tour {
+  flex: 1 0 100%; margin-top: 8px; border: 0; border-radius: 8px; padding: 10px 12px;
+  background: var(--ink); color: #fff; font-weight: 700; font-size: 14px;
+}
+
+.tour {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 24px; z-index: 950;
+  width: min(560px, calc(100% - 24px)); display: flex; align-items: stretch;
+  background: #fff; border-radius: 12px; box-shadow: 0 3px 14px rgba(0,0,0,.3); overflow: hidden;
+}
+.tour[hidden] { display: none; }
+.tour .bar { width: 6px; flex: none; }
+.tour button, .tour a { border: 0; background: none; color: var(--ink); }
+.tour-arrow { width: 44px; flex: none; font-size: 28px; line-height: 1; }
+.tour-arrow:disabled { color: #ccc; }
+.tour-arrow.next { background: var(--ink); color: #fff; }
+.tour-arrow.done { background: #2e9e4f; color: #fff; font-size: 20px; }
+.tour-main { flex: 1; min-width: 0; text-align: left; padding: 8px 6px; display: flex; flex-direction: column; }
+.tour-main strong { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tour-sub { font-size: 12px; color: var(--muted); }
+.tour-sub b { color: #2e9e4f; }
+.tour-nav { width: 44px; flex: none; display: grid; place-items: center; color: var(--cyan) !important; border-left: 1px solid var(--line) !important; }
+.tour-x { width: 36px; flex: none; font-size: 20px; color: var(--muted) !important; border-left: 1px solid var(--line) !important; }
+.tour-pos { margin-left: 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
+body.in-tour .btn-locate { bottom: 92px; }
+body.in-tour .nearest { display: none; }
+
+@media (max-width: 760px) {
+  .btn-lang { padding: 7px 8px; min-width: 40px; }
+  /* na mobile je sprievodca hore, aby neprekážal karte */
+  .tour { top: 10px; bottom: auto; }
+  body.in-tour .btn-locate { bottom: 24px; }
+  body.in-tour .leaflet-top { top: 70px; }
+}
+@media (max-width: 440px) { .topbar-title { display: none; } }

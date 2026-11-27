@@ -22,10 +22,13 @@
     "obrazky": [
      {
       "src": "img/radnica.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
-    "odkazy": []
+    "odkazy": [],
+    "nazov_en": "Town Hall",
+    "popis_en": "The foundation stone of the town hall was laid on 9 May 1911, with a commemorative document placed inside it. The Art Nouveau building was probably designed by a Hungarian architect, but his identity has never been reliably established. The dominant feature is the preserved façade with a massive roof, crowned in the middle by an iconic little tower."
    }
   },
   {
@@ -49,10 +52,13 @@
     "obrazky": [
      {
       "src": "img/kostol.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
-    "odkazy": []
+    "odkazy": [],
+    "nazov_en": "Church of the Assumption of the Virgin Mary",
+    "popis_en": "The first written mention of the Church of the Assumption dates from 1285. The church was originally dedicated to St Andrew, but a fire in 1731 destroyed it together with other buildings. A new Baroque church was therefore built and consecrated in 1740. Because Topoľčany showed an extraordinary devotion to the Virgin Mary, the church was rededicated to the Assumption in 1802. Its present appearance is the result of late Baroque alterations from the turn of the 18th and 19th centuries. Near the church stands the Pietà of Our Lady of Sorrows, which is considered miraculous."
    }
   },
   {
@@ -76,11 +82,15 @@
     "obrazky": [
      {
       "src": "img/fara.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
     "odkazy": [],
-    "poznamka": "Poloha odhadnutá podľa čísla 61 – treba overiť na mieste."
+    "poznamka": "Poloha odhadnutá podľa čísla 61 – treba overiť na mieste.",
+    "nazov_en": "Parish House",
+    "popis_en": "The Roman Catholic parish office is one of the oldest buildings on Milan Rastislav Štefánik Square. Its façade is typical of eclecticism, but its secret lies in the masonry of the basements and in the ground plan, which date back to the Middle Ages. A niche with a statue of St John of Nepomuk was placed in the front. The façade facing the square is decorated with varied window surrounds and metal elements.",
+    "poznamka_en": "Location estimated from house number 61 – needs to be verified on site."
    }
   },
   {
@@ -104,10 +114,13 @@
     "obrazky": [
      {
       "src": "img/mestiansky-dom.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
-    "odkazy": []
+    "odkazy": [],
+    "nazov_en": "Burgher House",
+    "popis_en": "The burgher house is also among the oldest buildings on Milan Rastislav Štefánik Square. It was built in the eclectic style using terracotta elements, with a U-shaped plan and a passage to the inner courtyard. Besides the Art Nouveau decoration of the façade, other craft details are of high heritage value, such as the wrought-iron balcony railing, the wooden windows and doors, and the roof gable."
    }
   },
   {
@@ -131,11 +144,15 @@
     "obrazky": [
      {
       "src": "img/finkova-vila.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
     "odkazy": [],
-    "poznamka": "Poloha odhadnutá podľa čísla domu – treba overiť."
+    "poznamka": "Poloha odhadnutá podľa čísla domu – treba overiť.",
+    "nazov_en": "Fink Villa",
+    "popis_en": "Fink Villa, declared a national cultural monument in 1990, was designed by Jozef Bilik. It is an eclectic villa from 1904, altered in the second half of the 20th century. It has a three-bay layout, an irregular ground plan, two storeys with an attic and cellars.",
+    "poznamka_en": "Location estimated from the house number – needs to be verified."
    }
   },
   {
@@ -159,11 +176,15 @@
     "obrazky": [
      {
       "src": "img/zs-holleho.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
     "odkazy": [],
-    "poznamka": "Bod je v areáli školy, nie presne pri historickej budove."
+    "poznamka": "Bod je v areáli školy, nie presne pri historickej budove.",
+    "nazov_en": "Hollého Primary School",
+    "popis_en": "According to records and annual reports, the history of the original burgher school on Hollého Street began on 19 October 1903. The town built the new school with financial support from Baron August Stummer of Tovarníky, who contributed the considerable sum of 34,075 crowns.",
+    "poznamka_en": "The point is within the school grounds, not exactly at the historic building."
    }
   },
   {
@@ -187,10 +208,13 @@
     "obrazky": [
      {
       "src": "img/mokreho-vila.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
-    "odkazy": []
+    "odkazy": [],
+    "nazov_en": "Mokrý Villa",
+    "popis_en": "Mokrý Villa, built in 1934, enriched the varied inter-war architecture of Slovakia. From the outside it is a simple prismatic two-storey block, but it also hides a single-storey rear wing. Its architect Eugen Rosenberg was born in Topoľčany and designed and built elegant functionalist apartment houses in Prague."
    }
   },
   {
@@ -214,10 +238,13 @@
     "obrazky": [
      {
       "src": "img/trznica.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
-    "odkazy": []
+    "odkazy": [],
+    "nazov_en": "Town Market Hall",
+    "popis_en": "Where you can now buy fresh fruit and vegetables, there used to be a post office. The historic building from 1896 was part of the longest postal and transport route, the Magna Via, which included Topoľčany from 1550. This so-called new royal post road had 56 stations: it started in Vienna and continued through Bratislava, Trnava, Hlohovec, Topoľčany, Prievidza, Martin, Ružomberok, Lúčivná, Levoča, Prešov and Michalovce to Sobrance, and on to Mukachevo, Debrecen and Hermannstadt."
    }
   },
   {
@@ -241,10 +268,13 @@
     "obrazky": [
      {
       "src": "img/tribecske-muzeum.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
-    "odkazy": []
+    "odkazy": [],
+    "nazov_en": "Tribeč Museum",
+    "popis_en": "Natural history, archaeological, historical and ethnographic collections can be found in the Tribeč Museum, founded in 1961. Since 1980 it has specialised in documenting hop growing, malting and brewing in Slovakia. Its most valuable exhibits include the unique finds of a Tertiary mastodon: the upper part of its skull with a pair of tusks, and its lower jaw."
    }
   },
   {
@@ -268,10 +298,13 @@
     "obrazky": [
      {
       "src": "img/kaplnka-ruzencovej.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
-    "odkazy": []
+    "odkazy": [],
+    "nazov_en": "Chapel of Our Lady of the Rosary",
+    "popis_en": "The Chapel of Our Lady of the Rosary was built in the Baroque style in 1750. It is a single-nave building with a segmental presbytery and a Prussian vault, its front decorated with a broken gable. Inside is a painted wooden gallery with images of the four Western Church Fathers flanking a central painting of Christ Pantocrator – the Almighty. The gallery parapet is a national cultural monument."
    }
   },
   {
@@ -295,11 +328,15 @@
     "obrazky": [
      {
       "src": "img/stary-cintorin.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
     "odkazy": [],
-    "poznamka": "Bod je v strede areálu cintorína."
+    "poznamka": "Bod je v strede areálu cintorína.",
+    "nazov_en": "Old Town Cemetery",
+    "popis_en": "Above the main gate of the old cemetery is the inscription 1900, the year it was founded. Since then its gravestones have recorded not only the people who lived in Topoľčany but also the development of arts and crafts since the beginning of the century. Many notable people are buried here, among them August Spiess von Braccioforte (1834–1928), a field marshal of the Austro-Hungarian army.",
+    "poznamka_en": "The point is in the middle of the cemetery."
    }
   },
   {
@@ -323,11 +360,15 @@
     "obrazky": [
      {
       "src": "img/stary-cintorin.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
     "odkazy": [],
-    "poznamka": "Presná poloha kaplnky v areáli cintorína nie je overená."
+    "poznamka": "Presná poloha kaplnky v areáli cintorína nie je overená.",
+    "nazov_en": "Old Town Cemetery – Chapel",
+    "popis_en": "Above the main gate of the old cemetery is the inscription 1900, the year it was founded. Since then its gravestones have recorded not only the people who lived in Topoľčany but also the development of arts and crafts since the beginning of the century. Many notable people are buried here, among them August Spiess von Braccioforte (1834–1928), a field marshal of the Austro-Hungarian army.",
+    "poznamka_en": "The exact position of the chapel within the cemetery has not been verified."
    }
   },
   {
@@ -351,10 +392,13 @@
     "obrazky": [
      {
       "src": "img/zidovsky-cintorin.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
-    "odkazy": []
+    "odkazy": [],
+    "nazov_en": "Jewish Cemetery",
+    "popis_en": "The cemetery is the only surviving monument of the once large Jewish community of Topoľčany. It was founded at the end of the 19th century and burials took place until the 1970s, when the Jewish religious community ceased to exist. The ceremonial hall houses a permanent exhibition in two rooms: From the History of the Jewish Community in Topoľčany."
    }
   },
   {
@@ -378,10 +422,13 @@
     "obrazky": [
      {
       "src": "img/vila-stummerova-7.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
-    "odkazy": []
+    "odkazy": [],
+    "nazov_en": "Villa Row – Stummerova 7",
+    "popis_en": "This eclectic villa from the early 20th century was declared a national cultural monument as early as 1985. It was renovated in the 1990s and again in 2010–2012. It has one storey with an attic and cellars, a three-bay layout and a square plan with right-angled projections."
    }
   },
   {
@@ -405,10 +452,13 @@
     "obrazky": [
      {
       "src": "img/vila-stummerova-15.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
-    "odkazy": []
+    "odkazy": [],
+    "nazov_en": "Villa Row – Stummerova 15",
+    "popis_en": "In 2013 both the villa at Stummerova 15 and its masonry fence were declared a national cultural monument. The eclectic building dates from the early 20th century, has two storeys and an irregular plan, and was repaired in the 1980s. The Art Nouveau masonry fence, notable for its metal elements, is also protected. Until 2013 the building housed the regional branch of the Slovak Red Cross."
    }
   },
   {
@@ -432,10 +482,13 @@
     "obrazky": [
      {
       "src": "img/bilikova-vila.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
-    "odkazy": []
+    "odkazy": [],
+    "nazov_en": "Bilik Villa",
+    "popis_en": "The Art Nouveau Bilik Villa was built between 1906 and 1919 and altered in the mid-20th century. It has a multi-room layout, an irregular plan, one storey and cellars. The metal post fence with a masonry base is also Art Nouveau, with a wrought-iron gate from 1909. The work of its author Jozef Bilik was recognised in 2004, when the villa and the fence were declared national cultural monuments."
    }
   },
   {
@@ -459,11 +512,15 @@
     "obrazky": [
      {
       "src": "img/kaplnka-nemocnice.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
     "odkazy": [],
-    "poznamka": "Poloha odhadnutá v areáli nemocnice – treba overiť."
+    "poznamka": "Poloha odhadnutá v areáli nemocnice – treba overiť.",
+    "nazov_en": "Stummer Hospital Chapel",
+    "popis_en": "The grounds of the so-called old hospital include seven buildings and a chapel that have become cultural monuments. The whole complex was built by the Stummer family. The hospital was completed in 1885, after which Baron August Stummer donated it to Nitra County.",
+    "poznamka_en": "Location estimated within the hospital grounds – needs to be verified."
    }
   },
   {
@@ -487,10 +544,13 @@
     "obrazky": [
      {
       "src": "img/kalvaria.png",
-      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)",
+      "popis_en": "Illustration from the printed map Kde TO je? (P. Zigo)"
      }
     ],
-    "odkazy": []
+    "odkazy": [],
+    "nazov_en": "Calvary",
+    "popis_en": "The Calvary, built between 1853 and 1856, is in the Neo-Gothic style. Its origin is linked to the tradition of the miraculous Virgin Mary of Veľké Topoľčany. It was built on a site associated with a legend about miraculous water. The Topoľčany dean Vincent Kubica also played a part in its creation."
    }
   }
  ]

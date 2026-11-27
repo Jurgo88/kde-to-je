@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR kódy pamiatok – Kde TO je?</title>
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <style>
+    :root { --cyan:#00a0e3; --orange:#f39200; --yellow:#f7c600; --ink:#1d1d1b; --muted:#6b6b6b; --line:#ddd;
+      font-family: "Myriad Pro", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f2f0; }
+    .toolbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      padding: 12px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+    .toolbar h1 { font-size: 18px; margin: 0 auto 0 0; }
+    .toolbar label { font-size: 14px; display: flex; align-items: center; gap: 6px; }
+    .toolbar select, .toolbar input[type=text] { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
+    .toolbar input[type=text] { width: 320px; max-width: 100%; }
+    .toolbar button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; padding: 9px 16px; background: var(--cyan); color: #fff; cursor: pointer; }
+    .toolbar a { font-size: 14px; color: var(--cyan); }
+    .hint { font-size: 13px; color: var(--muted); padding: 8px 16px 0; margin: 0; }
+
+    .sheet { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; width: 210mm; margin: 16px auto; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+    .card { height: 99mm; padding: 8mm 9mm; border: 1px dashed #c8c8c8; display: flex; flex-direction: column; break-inside: avoid; }
+    .card-top { display: flex; align-items: center; gap: 8px; }
+    .num { min-width: 12mm; height: 9mm; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 16pt; border-radius: 1mm; }
+    .centrum { background: var(--orange); } .krusovska { background: var(--cyan); } .stummerova { background: var(--yellow); color: var(--ink); }
+    .logo { margin-left: auto; font-weight: 700; font-size: 14pt; white-space: nowrap; }
+    .logo b { color: var(--cyan); } .logo i { font-style: normal; border: 1.6px solid var(--ink); border-radius: 1mm; padding: 0 3px; font-size: 10pt; margin: 0 2px; }
+    .card h2 { font-size: 15pt; line-height: 1.15; margin: 4mm 0 0; }
+    .card .en { font-size: 10.5pt; color: var(--muted); margin: 1mm 0 0; }
+    .qr { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6mm; min-height: 0; }
+    .qr svg { width: 44mm; height: 44mm; }
+    .qr p { font-size: 10pt; color: var(--muted); max-width: 32mm; margin: 0; line-height: 1.35; }
+    .url { font-size: 8pt; color: var(--muted); word-break: break-all; text-align: center; }
+
+    @media print {
+      @page { size: A4; margin: 0; }
+      body { background: #fff; }
+      .toolbar, .hint { display: none; }
+      .sheet { margin: 0; box-shadow: none; }
+      .card:nth-child(6n) { break-after: page; }
+    }
+    @media screen and (max-width: 840px) {
+      .sheet { width: 100%; grid-template-columns: 1fr; }
+      .card { height: auto; min-height: 90mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <h1>QR kódy pamiatok</h1>
+    <label>Trasa
+      <select id="trasa">
+        <option value="">Všetky</option>
+        <option value="centrum">Centrum</option>
+        <option value="krusovska">Krušovská</option>
+        <option value="stummerova">Stummerova</option>
+      </select>
+    </label>
+    <label>Jazyk stránky
+      <select id="lang">
+        <option value="">podľa telefónu</option>
+        <option value="sk">slovensky</option>
+        <option value="en">anglicky</option>
+      </select>
+    </label>
+    <label>Adresa webu <input type="text" id="base"></label>
+    <button type="button" onclick="window.print()">Tlačiť</button>
+    <a href="./">← späť na mapu</a>
+  </div>
+  <p class="hint">6 kartičiek na stranu A4 (strihať podľa prerušovaných čiar). Každý QR kód otvorí mapu priamo s kartou pamiatky. Adresu webu zmeňte, ak bude stránka na vlastnej doméne.</p>
+  <div class="sheet" id="sheet"></div>
+
+  <script src="vendor/qrcode.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const defBase = new URL('./', location.href).href;
+    $('#base').value = defBase;
+    let items = [];
+
+    function qrSvg(text) {
+      const q = qrcode(0, 'M');
+      q.addData(text); q.make();
+      return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    }
+
+    function render() {
+      const tr = $('#trasa').value, lang = $('#lang').value;
+      let base = $('#base').value.trim() || defBase;
+      if (!/\/$/.test(base) && !/\.html?$/.test(base)) base += '/';
+      $('#sheet').innerHTML = items.filter((p) => !tr || p.trasa === tr).map((p) => {
+        const url = base + (lang ? `?lang=${lang}` : '') + '#' + encodeURIComponent(p.id);
+        return `<div class="card">
+          <div class="card-top"><span class="num ${p.trasa}">${esc(p.cislo)}</span><span class="logo"><b>kde</b><i>TO</i><b>je?</b></span></div>
+          <h2>${esc(p.nazov)}</h2>
+          <p class="en">${esc(p.nazov_en || '')}</p>
+          <div class="qr">${qrSvg(url)}<p>Naskenujte a prečítajte si viac o pamiatke.<br><br><em>Scan to read more about this monument.</em></p></div>
+          <div class="url">${esc(url)}</div>
+        </div>`;
+      }).join('');
+    }
+
+    fetch('data/pamiatky.geojson').then((r) => r.json()).then((d) => {
+      items = d.features.map((f) => f.properties);
+      render();
+    });
+    ['trasa', 'lang'].forEach((id) => $('#' + id).addEventListener('change', render));
+    $('#base').addEventListener('input', render);
+  })();
+  </script>
+</body>
+</html>

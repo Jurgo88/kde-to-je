@@ -21,13 +21,14 @@
       <span class="logo-kde">kde</span><span class="logo-to">TO</span><span class="logo-je">je?</span>
     </a>
     <div class="topbar-title">
-      <strong>Historické pamiatky</strong>
-      <span>mesta Topoľčany</span>
+      <strong data-i18n="head1">Historické pamiatky</strong>
+      <span data-i18n="head2">mesta Topoľčany</span>
     </div>
     <button class="btn-install" id="btnInstall" hidden title="Nainštalovať ako aplikáciu">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Inštalovať</span>
+      <span data-i18n="install">Inštalovať</span>
     </button>
+    <button class="btn-lang" id="btnLang" type="button" lang="en">EN</button>
     <button class="btn-icon only-mobile" id="btnList" aria-controls="sidebar" aria-expanded="false" title="Zoznam pamiatok">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <span>Zoznam</span>
@@ -39,7 +40,7 @@
       <div class="sidebar-inner">
         <label class="search">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input type="search" id="search" placeholder="Hľadať pamiatku, ulicu…" autocomplete="off">
+          <input type="search" id="search" placeholder="Hľadať pamiatku, ulicu…" data-i18n-ph="search" autocomplete="off">
         </label>
 
         <div class="filters" role="group" aria-label="Trasy">
@@ -57,15 +58,15 @@
             <option value="cintorin">Cintoríny</option>
             <option value="muzeum">Múzeá</option>
           </select>
-          <label class="toggle"><input type="checkbox" id="showMiesta" checked> Užitočné miesta</label>
-          <label class="toggle"><input type="checkbox" id="showTrasy" checked> Trasy</label>
+          <label class="toggle"><input type="checkbox" id="showMiesta" checked> <span data-i18n="places">Užitočné miesta</span></label>
+          <label class="toggle"><input type="checkbox" id="showTrasy" checked> <span data-i18n="routes">Trasy</span></label>
         </div>
 
         <p class="trail-info" id="trailInfo"></p>
         <ul class="list" id="list"></ul>
         <p class="empty" id="empty" hidden>Nič sme nenašli. Skúste iný výraz.</p>
 
-        <footer class="credits">
+        <footer class="credits" id="credits">
           Podľa tlačenej mapy <em>Kde TO je?</em> (2019) · Vytvoril: Peter Zigo · Text: Dominika Bačiková · Editor: Lucia Holienčinová.<br>
           Mapové podklady © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.
           Body označené ≈ majú približnú polohu.
@@ -77,17 +78,18 @@
       <div id="map" role="application" aria-label="Mapa pamiatok"></div>
       <button class="btn-locate" id="btnLocate" title="Som tu – zobraziť moju polohu a najbližšiu pamiatku" aria-label="Som tu" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2"/></svg>
-        <span>Som tu</span>
+        <span data-i18n="somtu">Som tu</span>
       </button>
       <div class="nearest" id="nearest" hidden>
         <button type="button" class="nearest-main" id="nearestOpen">
-          <span class="nearest-label">Najbližšia pamiatka</span>
+          <span class="nearest-label" data-i18n="nearest">Najbližšia pamiatka</span>
           <strong id="nearestName"></strong>
           <span id="nearestDist"></span>
         </button>
         <button type="button" class="nearest-off" id="nearestOff" aria-label="Vypnúť režim Som tu">×</button>
       </div>
-      <div class="offline-badge" id="offlineBadge" hidden>Offline režim</div>
+      <div class="offline-badge" id="offlineBadge" hidden data-i18n="offline">Offline režim</div>
+      <div class="tour" id="tour" hidden></div>
     </section>
 
     <article class="detail" id="detail" aria-live="polite" hidden>

@@ -14,7 +14,8 @@
     "nazov": "Galéria mesta Topoľčany",
     "adresa": "Námestie M. R. Štefánika 1/1",
     "typ": "info",
-    "presnost": "presna"
+    "presnost": "presna",
+    "nazov_en": "Topoľčany Town Gallery"
    }
   },
   {
@@ -30,7 +31,8 @@
     "nazov": "Autobusová stanica",
     "adresa": "Martina Rázusa",
     "typ": "bus",
-    "presnost": "presna"
+    "presnost": "presna",
+    "nazov_en": "Bus station"
    }
   },
   {
@@ -46,7 +48,8 @@
     "nazov": "Železničná stanica",
     "adresa": "Martina Rázusa",
     "typ": "vlak",
-    "presnost": "priblizna"
+    "presnost": "priblizna",
+    "nazov_en": "Railway station"
    }
   },
   {
@@ -62,7 +65,8 @@
     "nazov": "Kino Spoločenský dom",
     "adresa": "Námestie Ľudovíta Štúra",
     "typ": "kino",
-    "presnost": "presna"
+    "presnost": "presna",
+    "nazov_en": "Cinema (Spoločenský dom)"
    }
   },
   {
@@ -78,7 +82,8 @@
     "nazov": "Plaváreň",
     "adresa": "Tovarnícka 2208/5",
     "typ": "plavaren",
-    "presnost": "presna"
+    "presnost": "presna",
+    "nazov_en": "Swimming pool"
    }
   }
  ]

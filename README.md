@@ -9,6 +9,9 @@ Interaktívna mapa historických pamiatok mesta Topoľčany, postavená podľa t
 - tri prechádzkové trasy nakreslené po uliciach (dĺžka a čas podľa tlačenej mapy)
 - režim **Som tu**: ukáže moju polohu, najbližšiu pamiatku a zoradí zoznam podľa vzdialenosti
 - dá sa **nainštalovať ako aplikácia** (PWA) a funguje **offline** (texty, obrázky a už prezreté časti mapy)
+- **sprievodca po trase**: zastávka po zastávke, vzdialenosť k ďalšej zastávke a navigácia
+- **slovenčina / angličtina** (prepínač SK/EN, odkaz s `?lang=en`)
+- **QR kódy na tlač** (`qr.html`): kartička pre každú pamiatku, 6 na stranu A4
 - funguje na mobile aj počítači, odkaz priamo na pamiatku, napr. `…/#bilikova-vila`
 
 Je to čisto statická stránka, bez buildu a bez závislostí (Leaflet je priamo v `vendor/`).
@@ -36,6 +39,7 @@ Všetky pamiatky sú v súbore [`data/pamiatky.geojson`](data/pamiatky.geojson).
 | `poznamka` | voliteľná poznámka (napr. prečo je poloha približná) |
 | `obrazky` | zoznam obrázkov `{ "src": "img/…", "popis": "…" }` – viac obrázkov = galéria |
 | `odkazy` | zoznam odkazov `{ "nazov": "…", "url": "…" }` |
+| `nazov_en`, `popis_en`, `poznamka_en` | anglické texty (ak chýbajú, zobrazí sa slovenský) |
 
 Súradnice sa dajú pohodlne opraviť ťahaním bodov na [geojson.io](https://geojson.io)
 (Open → súbor `pamiatky.geojson`, posunúť bod, Save → GeoJSON).
