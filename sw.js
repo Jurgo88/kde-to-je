@@ -1,6 +1,6 @@
 /* Service worker – offline režim pre Kde TO je? */
 // Pri každej zmene súborov zvýšte verziu, aby sa cache obnovila.
-const VERSION = 'v3-2026-11-27';
+const VERSION = 'v3.1-2026-11-27';
 const SHELL = 'kdetoje-shell-' + VERSION;
 const TILES = 'kdetoje-tiles';
 const MAX_TILES = 1500;
