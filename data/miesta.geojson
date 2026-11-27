@@ -1,0 +1,85 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.174492,
+     48.558943
+    ]
+   },
+   "properties": {
+    "nazov": "Galéria mesta Topoľčany",
+    "adresa": "Námestie M. R. Štefánika 1/1",
+    "typ": "info",
+    "presnost": "presna"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.170671,
+     48.562073
+    ]
+   },
+   "properties": {
+    "nazov": "Autobusová stanica",
+    "adresa": "Martina Rázusa",
+    "typ": "bus",
+    "presnost": "presna"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.1688,
+     48.5636
+    ]
+   },
+   "properties": {
+    "nazov": "Železničná stanica",
+    "adresa": "Martina Rázusa",
+    "typ": "vlak",
+    "presnost": "priblizna"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.17123,
+     48.559078
+    ]
+   },
+   "properties": {
+    "nazov": "Kino Spoločenský dom",
+    "adresa": "Námestie Ľudovíta Štúra",
+    "typ": "kino",
+    "presnost": "presna"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.168431,
+     48.559025
+    ]
+   },
+   "properties": {
+    "nazov": "Plaváreň",
+    "adresa": "Tovarnícka 2208/5",
+    "typ": "plavaren",
+    "presnost": "presna"
+   }
+  }
+ ]
+}

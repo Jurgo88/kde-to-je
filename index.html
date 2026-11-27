@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kde TO je? – Historické pamiatky mesta Topoľčany</title>
+  <meta name="description" content="Interaktívna mapa historických pamiatok mesta Topoľčany. Tri prechádzkové trasy, popisy a ilustrácie pamiatok.">
+  <meta name="theme-color" content="#00a0e3">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#" aria-label="Kde TO je? – úvod">
+      <span class="logo-kde">kde</span><span class="logo-to">TO</span><span class="logo-je">je?</span>
+    </a>
+    <div class="topbar-title">
+      <strong>Historické pamiatky</strong>
+      <span>mesta Topoľčany</span>
+    </div>
+    <button class="btn-icon only-mobile" id="btnList" aria-controls="sidebar" aria-expanded="false" title="Zoznam pamiatok">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Zoznam</span>
+    </button>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Zoznam pamiatok">
+      <div class="sidebar-inner">
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="search" placeholder="Hľadať pamiatku, ulicu…" autocomplete="off">
+        </label>
+
+        <div class="filters" role="group" aria-label="Trasy">
+          <button class="chip active" data-trasa="vsetky">Všetky</button>
+          <button class="chip" data-trasa="centrum"><i class="dot centrum"></i>Centrum</button>
+          <button class="chip" data-trasa="krusovska"><i class="dot krusovska"></i>Krušovská</button>
+          <button class="chip" data-trasa="stummerova"><i class="dot stummerova"></i>Stummerova</button>
+        </div>
+        <div class="filters filters-typ" role="group" aria-label="Typ pamiatky">
+          <select id="typ" aria-label="Typ pamiatky">
+            <option value="">Všetky typy</option>
+            <option value="sakralna">Kostoly a kaplnky</option>
+            <option value="vila">Vily</option>
+            <option value="budova">Historické budovy</option>
+            <option value="cintorin">Cintoríny</option>
+            <option value="muzeum">Múzeá</option>
+          </select>
+          <label class="toggle"><input type="checkbox" id="showMiesta" checked> Užitočné miesta</label>
+        </div>
+
+        <p class="trail-info" id="trailInfo"></p>
+        <ul class="list" id="list"></ul>
+        <p class="empty" id="empty" hidden>Nič sme nenašli. Skúste iný výraz.</p>
+
+        <footer class="credits">
+          Podľa tlačenej mapy <em>Kde TO je?</em> (2019) · Vytvoril: Peter Zigo · Text: Dominika Bačiková · Editor: Lucia Holienčinová.<br>
+          Mapové podklady © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.
+          Body označené ≈ majú približnú polohu.
+        </footer>
+      </div>
+    </aside>
+
+    <section class="map-wrap">
+      <div id="map" role="application" aria-label="Mapa pamiatok"></div>
+      <button class="btn-locate" id="btnLocate" title="Kde som?" aria-label="Zobraziť moju polohu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </section>
+
+    <article class="detail" id="detail" aria-live="polite" hidden>
+      <button class="detail-close" id="detailClose" aria-label="Zavrieť">×</button>
+      <div class="detail-scroll" id="detailBody"></div>
+    </article>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" aria-label="Zavrieť">×</button>
+    <img alt="">
+    <p></p>
+  </div>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

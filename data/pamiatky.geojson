@@ -1,0 +1,497 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.174332,
+     48.558834
+    ]
+   },
+   "properties": {
+    "id": "radnica",
+    "cislo": "01",
+    "nazov": "Radnica",
+    "trasa": "centrum",
+    "typ": "budova",
+    "adresa": "Námestie M. R. Štefánika 1/1",
+    "presnost": "presna",
+    "popis": "Základný kameň budovy radnice bol položený 9. mája 1911, do ktorého uložili pamätný spis. Secesnú stavbu projektoval zrejme jeden z maďarských architektov, avšak jeho presné autorstvo sa nepodarilo spoľahlivo určiť. Dominantným prvkom objektu je zachovaná fasáda s mohutnou strechou, v strede ktorej sa nachádza ikonická vežička.",
+    "obrazky": [
+     {
+      "src": "img/radnica.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.174783,
+     48.559441
+    ]
+   },
+   "properties": {
+    "id": "kostol",
+    "cislo": "01",
+    "nazov": "Kostol Nanebovzatia Panny Márie",
+    "trasa": "centrum",
+    "typ": "sakralna",
+    "adresa": "Námestie M. R. Štefánika",
+    "presnost": "presna",
+    "popis": "Prvá písomná zmienka o Kostole Nanebovzatia Panny Márie pochádza z roku 1285. Chrám bol najskôr zasvätený sv. Ondrejovi, avšak požiar v roku 1731 ho zničil vrátane ďalších budov. Preto postavili nový barokový svätostánok, ktorý v roku 1740 aj vysvätili. Keďže sa v Topoľčanoch prejavila neobyčajná mariánska úcta, kostol v roku 1802 zasvätili Nanebovzatiu Panny Márie. Jeho súčasná podoba je výsledkom neskorobarokových úprav z rozhrania 18. a 19. storočia. V blízkosti chrámu vybudovali aj pietu Sedembolestnej Panny Márie, ktorá sa považuje za zázračnú.",
+    "obrazky": [
+     {
+      "src": "img/kostol.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.174764,
+     48.5587
+    ]
+   },
+   "properties": {
+    "id": "fara",
+    "cislo": "01",
+    "nazov": "Fara",
+    "trasa": "centrum",
+    "typ": "budova",
+    "adresa": "Námestie M. R. Štefánika [61]",
+    "presnost": "priblizna",
+    "popis": "Rímskokatolícky farský úrad patrí k najstarším stavbám na Námestí Milana Rastislava Štefánika. Fasáda budovy je síce typická pre eklekticizmus, ale jej tajomstvo sa skrýva v murivách suterénov a v pôdoryse stavby, ktoré pochádzajú zo stredoveku. Do priečelia umiestnili niku so Sochou sv. Jána Nepomúckeho. Fasádu orientovanú na námestie zdobí výrazný dekor tvorený rôznorodými okennými šambránami a kovovými prvkami.",
+    "obrazky": [
+     {
+      "src": "img/fara.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": [],
+    "poznamka": "Poloha odhadnutá podľa čísla 61 – treba overiť na mieste."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.174692,
+     48.558882
+    ]
+   },
+   "properties": {
+    "id": "mestiansky-dom",
+    "cislo": "01",
+    "nazov": "Meštiansky dom",
+    "trasa": "centrum",
+    "typ": "budova",
+    "adresa": "Námestie M. R. Štefánika [36]",
+    "presnost": "presna",
+    "popis": "K najstarším stavbám na Námestí Milana Rastislava Štefánika patrí aj meštiansky dom. Budovu postavili v eklektickom slohovom štýle s použitím terakotových prvkov. Jej pôdorys projektovali do tvaru písmena U s prechodom do vnútorného dvora. Vysokú pamiatkovú hodnotu majú okrem samotnej secesnej výzdoby fasády aj ďalšie umeleckoremeselné prvky, akými sú kované zábradlie balkóna, drevená výplň okien a dverí či strešný štít.",
+    "obrazky": [
+     {
+      "src": "img/mestiansky-dom.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.17005,
+     48.56215
+    ]
+   },
+   "properties": {
+    "id": "finkova-vila",
+    "cislo": "02",
+    "nazov": "Finkova vila",
+    "trasa": "centrum",
+    "typ": "vila",
+    "adresa": "Ulica J. Hollého [5]",
+    "presnost": "priblizna",
+    "popis": "Autorom Finkovej vily, ktorú vyhlásili v roku 1990 za národnú kultúrnu pamiatku, je Jozef Bilik. Ide o eklekticistickú vilu z roku 1904, ktorá bola upravovaná v 2. polovici 20. storočia. Má trojtraktovú dispozíciu, nepravidelný pôdorys, dve poschodia s podkrovím a jej súčasťou sú aj pivničné priestory.",
+    "obrazky": [
+     {
+      "src": "img/finkova-vila.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": [],
+    "poznamka": "Poloha odhadnutá podľa čísla domu – treba overiť."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.1699,
+     48.5616
+    ]
+   },
+   "properties": {
+    "id": "zs-holleho",
+    "cislo": "02",
+    "nazov": "ZŠ Hollého",
+    "trasa": "centrum",
+    "typ": "budova",
+    "adresa": "Ulica J. Hollého [663/1]",
+    "presnost": "priblizna",
+    "popis": "História pôvodnej meštianskej školy na Hollého ulici sa podľa zápisov a zanechaných výročných správ začala písať 19. októbra 1903. Novú školskú budovu postavilo mesto s finančnou podporou baróna Augusta Stummera z Tovarník, ktorý prispel ku stavbe na vtedajšie časy značnou sumou, a to 34 075 korún.",
+    "obrazky": [
+     {
+      "src": "img/zs-holleho.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": [],
+    "poznamka": "Bod je v areáli školy, nie presne pri historickej budove."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.169248,
+     48.560392
+    ]
+   },
+   "properties": {
+    "id": "mokreho-vila",
+    "cislo": "03",
+    "nazov": "Mokrého vila",
+    "trasa": "centrum",
+    "typ": "vila",
+    "adresa": "Moyzesova ulica [3]",
+    "presnost": "presna",
+    "popis": "Rozmanitú medzivojnovú architektonickú tvorbu na Slovensku obohatila Mokrého vila, ktorú postavili v roku 1934. Budova navonok predstavuje jednoduchý hranolový objekt s dvomi poschodiami, skrýva však aj prízemné zadné krídlo. Jej architekt Eugen Rosenberg sa narodil v Topoľčanoch a bol autorom aj realizátorom elegantných funkcionalistických nájomných bytových domov v Prahe.",
+    "obrazky": [
+     {
+      "src": "img/mokreho-vila.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.171342,
+     48.5596
+    ]
+   },
+   "properties": {
+    "id": "trznica",
+    "cislo": "04",
+    "nazov": "Mestská tržnica",
+    "trasa": "centrum",
+    "typ": "budova",
+    "adresa": "Moyzesova ulica [583/10]",
+    "presnost": "presna",
+    "popis": "Na mieste, kde sa dá kúpiť čerstvá zelenina a ovocie, sídlila v minulosti pošta. Historická budova postavená v roku 1896 bola súčasťou najdlhšej poštovej a dopravnej spojnice Magna Via, do ktorej patrili od roku 1550 aj Topoľčany. Takzvaná nová kráľovská poštová cesta mala celkovo 56 staníc, začínala sa vo Viedni a pokračovala cez Bratislavu, Trnavu, Hlohovec, Topoľčany, Prievidzu, Martin, Ružomberok, Lúčivnú, Levoču, Prešov, Michalovce do Sobraniec a ďalej do Mukačeva, Debrecínu a do Hermannstadtu.",
+    "obrazky": [
+     {
+      "src": "img/trznica.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.175363,
+     48.557332
+    ]
+   },
+   "properties": {
+    "id": "tribecske-muzeum",
+    "cislo": "05",
+    "nazov": "Tribečské múzeum",
+    "trasa": "krusovska",
+    "typ": "muzeum",
+    "adresa": "Krušovská ulica [291/1]",
+    "presnost": "presna",
+    "popis": "Prírodovedné, archeologické, historické a etnografické pamiatky sa dajú nájsť v Tribečskom múzeu, ktoré bolo založené v roku 1961. Od roku 1980 sa špecializuje na dokumentovanie chmeliarstva, sladovníctva a pivovarníctva na Slovensku. K najcennejším exponátom nesporne patria unikátne nálezy treťohorného chobotnáča mastodonta, jeho horná časť kostry lebky s párom prektížených klov a spodná čeľusť.",
+    "obrazky": [
+     {
+      "src": "img/tribecske-muzeum.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.179036,
+     48.560619
+    ]
+   },
+   "properties": {
+    "id": "kaplnka-ruzencovej",
+    "cislo": "06",
+    "nazov": "Kaplnka Ružencovej Panny Márie",
+    "trasa": "krusovska",
+    "typ": "sakralna",
+    "adresa": "Krušovská ulica [1604/38]",
+    "presnost": "presna",
+    "popis": "Kaplnka Ružencovej Panny Márie bola postavená v barokovom slohu v roku 1750. Je to jednoloďová stavba so segmentovým uzáverom presbytéria a pruskou klenbou. Jej priečelie zdobí zalamovaný štít. V interiéri barokovej kaplnky sa nachádza drevená maľovaná empora s obrazmi štyroch západných cirkevných otcov, ktorí sú znázornení na stranách centrálneho obrazu Krista Pantokratora – Vševládcu. Parapet empory je národnou kultúrnou pamiatkou.",
+    "obrazky": [
+     {
+      "src": "img/kaplnka-ruzencovej.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.179738,
+     48.563719
+    ]
+   },
+   "properties": {
+    "id": "stary-cintorin",
+    "cislo": "07",
+    "nazov": "Starý mestský cintorín",
+    "trasa": "krusovska",
+    "typ": "cintorin",
+    "adresa": "Krušovská ulica",
+    "presnost": "presna",
+    "popis": "Nad hlavnou bránou do starého cintorína sa nachádza nápis 1900, ktorý značí rok jeho založenia. Od tej doby náhrobné kamene dokumentovali nielen ľudí, ktorí žili v Topoľčanoch, ale aj vývoj umeleckoremeselnej tvorby od začiatku storočia. Na cintoríne sú pochované aj mnohé významné osobnosti. Jednou z nich je aj feldmaršál rakúsko-uhorskej armády August Spiess von Braccioforte (1834 – 1928).",
+    "obrazky": [
+     {
+      "src": "img/stary-cintorin.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": [],
+    "poznamka": "Bod je v strede areálu cintorína."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.1802,
+     48.5638
+    ]
+   },
+   "properties": {
+    "id": "stary-cintorin-kaplnka",
+    "cislo": "08",
+    "nazov": "Starý mestský cintorín – kaplnka",
+    "trasa": "krusovska",
+    "typ": "sakralna",
+    "adresa": "Krušovská ulica",
+    "presnost": "priblizna",
+    "popis": "Nad hlavnou bránou do starého cintorína sa nachádza nápis 1900, ktorý značí rok jeho založenia. Od tej doby náhrobné kamene dokumentovali nielen ľudí, ktorí žili v Topoľčanoch, ale aj vývoj umeleckoremeselnej tvorby od začiatku storočia. Na cintoríne sú pochované aj mnohé významné osobnosti. Jednou z nich je aj feldmaršál rakúsko-uhorskej armády August Spiess von Braccioforte (1834 – 1928).",
+    "obrazky": [
+     {
+      "src": "img/stary-cintorin.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": [],
+    "poznamka": "Presná poloha kaplnky v areáli cintorína nie je overená."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.182277,
+     48.565012
+    ]
+   },
+   "properties": {
+    "id": "zidovsky-cintorin",
+    "cislo": "09",
+    "nazov": "Židovský cintorín",
+    "trasa": "krusovska",
+    "typ": "cintorin",
+    "adresa": "Krušovská ulica [83]",
+    "presnost": "presna",
+    "popis": "Jedinou pamiatkou kedysi početnej židovskej náboženskej obce v Topoľčanoch je cintorín. Bol založený koncom 19. storočia a pochovávalo sa tu až do 70. rokov 20. storočia, kedy židovská náboženská obec zanikla. V obradnej sieni je v dvoch miestnostiach nainštalovaná stála výstava s názvom: Z dejín židovskej komunity v Topoľčanoch.",
+    "obrazky": [
+     {
+      "src": "img/zidovsky-cintorin.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.168832,
+     48.557548
+    ]
+   },
+   "properties": {
+    "id": "vila-stummerova-7",
+    "cislo": "10",
+    "nazov": "Vilová rada Stummerova 7",
+    "trasa": "stummerova",
+    "typ": "vila",
+    "adresa": "Stummerova ulica [7]",
+    "presnost": "presna",
+    "popis": "Táto eklektická vila zo začiatku 20. storočia bola vyhlásená za národnú kultúrnu pamiatku už v roku 1985. Následne prešla rekonštrukciou v 90. rokoch 20. storočia a v rokoch 2010 – 2012. Má jedno podlažie s podkrovnými a pivničnými priestormi, zároveň aj trojtraktovú dispozíciu a štvorcový pôdorys s pravouhlými rizalitmi.",
+    "obrazky": [
+     {
+      "src": "img/vila-stummerova-7.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.168421,
+     48.557111
+    ]
+   },
+   "properties": {
+    "id": "vila-stummerova-15",
+    "cislo": "10",
+    "nazov": "Vilová rada Stummerova 15",
+    "trasa": "stummerova",
+    "typ": "vila",
+    "adresa": "Stummerova ulica [15]",
+    "presnost": "presna",
+    "popis": "Za národnú kultúrnu pamiatku vyhlásili v roku 2013 nielen vilu na Stummerovej ulici číslo 15, ale aj jej murované oplotenie. Budova je stavaná v eklektickom slohu a pochádza zo začiatku 20. storočia. Má dve poschodia, nepravidelný pôdorys a v 80. rokoch 20. storočia prešla opravami. Pamiatkovým objektom sa stalo aj secesné murované oplotenie, ktoré zaujme najmä kovovými prvkami. Do roku 2013 sídlil v tejto budove územný spolok Slovenského Červeného kríža.",
+    "obrazky": [
+     {
+      "src": "img/vila-stummerova-15.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.166988,
+     48.556486
+    ]
+   },
+   "properties": {
+    "id": "bilikova-vila",
+    "cislo": "11",
+    "nazov": "Bilikova vila",
+    "trasa": "stummerova",
+    "typ": "vila",
+    "adresa": "Stummerova ulica [44]",
+    "presnost": "presna",
+    "popis": "Secesnú Bilikovu vilu stavali v rokoch 1906 – 1919 a upravovali v polovici 20. storočia. Má viacpriestorovú dispozíciu, nepravidelný pôdorys, jedno podlažie a disponuje aj pivničnými priestormi. Kovové stĺpové oplotenie s murovaným soklom je taktiež v secesnom štýle s kovanou bránou z roku 1909. Prácu jej autora Jozefa Bilika ocenili v roku 2004, keď vilu aj oplotenie vyhlásili za národné kultúrne pamiatky.",
+    "obrazky": [
+     {
+      "src": "img/bilikova-vila.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.1652,
+     48.5531
+    ]
+   },
+   "properties": {
+    "id": "kaplnka-nemocnice",
+    "cislo": "12",
+    "nazov": "Kaplnka Stummerovej nemocnice",
+    "trasa": "stummerova",
+    "typ": "sakralna",
+    "adresa": "Pavlova ulica [17]",
+    "presnost": "priblizna",
+    "popis": "Súčasťou areálu tzv. starej nemocnice je sedem stavieb, ale aj kaplnka, ktoré sa stali kultúrnymi pamiatkami. Celý areál dala postaviť rodina Stummerovcov. Nemocnicu dokončili v roku 1885 a následne ju barón August Stummer daroval Nitrianskej župe.",
+    "obrazky": [
+     {
+      "src": "img/kaplnka-nemocnice.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": [],
+    "poznamka": "Poloha odhadnutá v areáli nemocnice – treba overiť."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.155458,
+     48.552555
+    ]
+   },
+   "properties": {
+    "id": "kalvaria",
+    "cislo": "13",
+    "nazov": "Kalvária",
+    "trasa": "stummerova",
+    "typ": "sakralna",
+    "adresa": "Ulica Pod Kalváriou [1519/33]",
+    "presnost": "presna",
+    "popis": "Neogotický sloh zdobí Kalváriu, ktorú stavali v rokoch 1853 – 1856. Jej vznik súvisí s tradíciou zázračnej Panny Márie Veľkotopoľčianskej. Kalváriu vybudovali na mieste, s ktorým je spojená povesť o zázračnej vode. Zásluhu na jej vytvorení mal aj topoľčiansky dekan Vincent Kubica.",
+    "obrazky": [
+     {
+      "src": "img/kalvaria.png",
+      "popis": "Ilustrácia z tlačenej mapy Kde TO je? (P. Zigo)"
+     }
+    ],
+    "odkazy": []
+   }
+  }
+ ]
+}
