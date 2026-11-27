@@ -6,6 +6,9 @@ Interaktívna mapa historických pamiatok mesta Topoľčany, postavená podľa t
 - mapa OpenStreetMap (Leaflet), 18 bodov na 3 prechádzkových trasách (Centrum, Krušovská, Stummerova)
 - po kliknutí na bod sa otvorí karta s popisom, ilustráciou, tlačidlom **Navigovať** (Google Maps) a **Zdieľať**
 - vyhľadávanie (aj bez diakritiky), filter podľa trasy a typu pamiatky, užitočné miesta (stanice, kino, galéria…)
+- tri prechádzkové trasy nakreslené po uliciach (dĺžka a čas podľa tlačenej mapy)
+- režim **Som tu**: ukáže moju polohu, najbližšiu pamiatku a zoradí zoznam podľa vzdialenosti
+- dá sa **nainštalovať ako aplikácia** (PWA) a funguje **offline** (texty, obrázky a už prezreté časti mapy)
 - funguje na mobile aj počítači, odkaz priamo na pamiatku, napr. `…/#bilikova-vila`
 
 Je to čisto statická stránka, bez buildu a bez závislostí (Leaflet je priamo v `vendor/`).
@@ -38,6 +41,16 @@ Súradnice sa dajú pohodlne opraviť ťahaním bodov na [geojson.io](https://ge
 (Open → súbor `pamiatky.geojson`, posunúť bod, Save → GeoJSON).
 
 Užitočné miesta (stanice, kino…) sú v `data/miesta.geojson`.
+
+Trasy sú v `data/trasy.geojson` (čiary vypočítané pešou navigáciou nad OpenStreetMap
+cez routing.openstreetmap.de; dĺžka a čas v `properties` sú prevzaté z tlačenej mapy).
+
+### Offline režim / PWA
+
+`sw.js` uloží pri prvej návšteve celú stránku, dáta a obrázky. Mapové dlaždice sa ukladajú
+priebežne, keď si ich niekto prezrie (najviac 1500), takže offline funguje mapa v miestach,
+ktoré už používateľ videl. **Po každej zmene súborov zvýšte `VERSION` v `sw.js`** a ak pribudne
+nový súbor, pridajte ho do zoznamu `PRECACHE`.
 
 ### Body s približnou polohou (treba overiť)
 

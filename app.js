@@ -15,7 +15,10 @@
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
 
-  const state = { trasa: 'vsetky', typ: '', q: '', activeId: null, items: [], visible: [] };
+  const state = { trasa: 'vsetky', typ: '', q: '', activeId: null, items: [], visible: [], routes: {}, me: null };
+
+  const fmtDist = (m) => (m == null ? '' : m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`);
+  const fmtWalk = (m) => `${Math.max(1, Math.round(m / 75))} min pešo`; // ~4,5 km/h
 
   // ---------- mapa ----------
   const map = L.map('map', { zoomControl: false, tap: true }).setView([48.5590, 18.1720], 15);
@@ -26,6 +29,7 @@
   }).addTo(map);
   map.attributionControl.setPrefix(false);
 
+  const routeLayer = L.layerGroup().addTo(map);
   const markerLayer = L.layerGroup().addTo(map);
   const poiLayer = L.layerGroup().addTo(map);
 
@@ -42,7 +46,9 @@
   Promise.all([
     fetch('data/pamiatky.geojson').then((r) => r.json()),
     fetch('data/miesta.geojson').then((r) => r.json()).catch(() => ({ features: [] })),
-  ]).then(([pam, miesta]) => {
+    fetch('data/trasy.geojson').then((r) => r.json()).catch(() => ({ features: [] })),
+  ]).then(([pam, miesta, trasy]) => {
+    loadRoutes(trasy);
     state.items = pam.features.map((f) => {
       const p = f.properties;
       const [lon, lat] = f.geometry.coordinates;
@@ -80,25 +86,62 @@
     state.visible = state.items.filter(matches);
     markerLayer.clearLayers();
     state.visible.forEach((i) => markerLayer.addLayer(i.marker));
+    renderRoutes();
 
-    $('#list').innerHTML = state.visible.map((i) => `
+    // v režime "Som tu" zoradíme zoznam podľa vzdialenosti
+    const listed = state.me ? [...state.visible].sort((a, b) => a.dist - b.dist) : state.visible;
+    $('#list').innerHTML = listed.map((i) => `
       <li data-id="${esc(i.id)}" class="${i.id === state.activeId ? 'active' : ''}">
         <button type="button">
           <span class="num bg-${i.trasa}">${esc(i.cislo)}</span>
           ${i.obrazky?.[0] ? `<img class="thumb" src="${esc(i.obrazky[0].src)}" alt="" loading="lazy">` : ''}
           <span class="txt"><strong>${esc(i.nazov)}${i.presnost === 'priblizna' ? '<span class="approx" title="Približná poloha">≈</span>' : ''}</strong>
           <span>${esc(i.adresa)}</span></span>
+          ${state.me ? `<span class="dist">${fmtDist(i.dist)}</span>` : ''}
         </button>
       </li>`).join('');
     $('#empty').hidden = state.visible.length > 0;
-    $('#trailInfo').textContent = state.trasa === 'vsetky'
+    const r = state.routes[state.trasa];
+    $('#trailInfo').innerHTML = state.trasa === 'vsetky'
       ? `${state.visible.length} z ${state.items.length} pamiatok · 3 prechádzkové trasy`
-      : `${TRASY[state.trasa].info} · ${state.visible.length} zastávok`;
+      : `<span class="trail-card"><i class="bar bg-${state.trasa}"></i><span>
+           <strong>Trasa ${esc(TRASY[state.trasa].nazov)}</strong>
+           <span>${r ? `${esc(r.props.dlzka)} · cca ${esc(r.props.cas)} pešo · ` : ''}${state.visible.length} zastávok</span>
+         </span></span>`;
+  }
+
+  // ---------- trasy ----------
+  function renderRoutes() {
+    routeLayer.clearLayers();
+    if (!$('#showTrasy').checked) return;
+    Object.entries(state.routes).forEach(([k, r]) => {
+      if (state.trasa !== 'vsetky' && state.trasa !== k) return;
+      routeLayer.addLayer(r.casing); routeLayer.addLayer(r.line);
+    });
+  }
+  function loadRoutes(gj) {
+    const color = (k) => getComputedStyle(document.documentElement).getPropertyValue('--c-' + k).trim() || '#888';
+    gj.features.forEach((f) => {
+      const k = f.properties.id;
+      const ll = f.geometry.coordinates.map(([lon, lat]) => [lat, lon]);
+      const casing = L.polyline(ll, { color: '#fff', weight: 9, opacity: .9, interactive: false, className: 'route-line' });
+      const line = L.polyline(ll, { color: color(k), weight: 5, opacity: .95, className: 'route-line' });
+      line.bindTooltip(`Trasa ${esc(f.properties.nazov)} · ${esc(f.properties.dlzka)} · ${esc(f.properties.cas)}`, { sticky: true, className: 'route-tip' });
+      line.on('click', (e) => { L.DomEvent.stopPropagation(e); setTrasa(k); });
+      state.routes[k] = { casing, line, props: f.properties };
+    });
+  }
+  function setTrasa(k) {
+    document.querySelectorAll('.chip').forEach((x) => x.classList.toggle('active', x.dataset.trasa === k));
+    state.trasa = k;
+    render(); fitVisible();
   }
 
   function fitVisible() {
     if (!state.visible.length) return;
     const b = L.latLngBounds(state.visible.map((i) => [i.lat, i.lon]));
+    const r = state.routes[state.trasa];
+    if (r && $('#showTrasy').checked) b.extend(r.line.getBounds());
     map.fitBounds(b, { padding: [40, 40], maxZoom: 17 });
   }
 
@@ -109,11 +152,8 @@
     select(li.dataset.id, { pan: true, zoom: 17 });
   });
 
-  document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach((x) => x.classList.toggle('active', x === c));
-    state.trasa = c.dataset.trasa;
-    render(); fitVisible();
-  }));
+  document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => setTrasa(c.dataset.trasa)));
+  $('#showTrasy').addEventListener('change', renderRoutes);
   $('#typ').addEventListener('change', (e) => { state.typ = e.target.value; render(); fitVisible(); });
   $('#search').addEventListener('input', (e) => { state.q = e.target.value.trim(); render(); });
   $('#search').addEventListener('keydown', (e) => {
@@ -225,12 +265,76 @@
   }
   $('#lightbox').addEventListener('click', () => { $('#lightbox').hidden = true; });
 
-  // ---------- moja poloha ----------
-  let me = null;
-  $('#btnLocate').addEventListener('click', () => map.locate({ setView: true, maxZoom: 17, enableHighAccuracy: true }));
+  // ---------- režim "Som tu" ----------
+  const meLayer = L.layerGroup();
+  let meDot = null, meAcc = null, firstFix = true, nearest = null;
+  const btnLoc = $('#btnLocate');
+
+  function startSomTu() {
+    if (!('geolocation' in navigator)) { alert('Tento prehliadač nepodporuje zisťovanie polohy.'); return; }
+    firstFix = true;
+    btnLoc.classList.add('loading');
+    btnLoc.setAttribute('aria-pressed', 'true');
+    meLayer.addTo(map);
+    map.locate({ watch: true, setView: false, enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+  }
+  function stopSomTu() {
+    map.stopLocate();
+    meLayer.remove(); meLayer.clearLayers(); meDot = meAcc = null;
+    btnLoc.classList.remove('loading');
+    btnLoc.setAttribute('aria-pressed', 'false');
+    $('#nearest').hidden = true;
+    state.me = null;
+    state.items.forEach((i) => { i.dist = null; });
+    render();
+  }
+  btnLoc.addEventListener('click', () => (state.me ? stopSomTu() : startSomTu()));
+  $('#nearestOff').addEventListener('click', stopSomTu);
+  $('#nearestOpen').addEventListener('click', () => nearest && select(nearest.id, { pan: true, zoom: 17 }));
+
   map.on('locationfound', (e) => {
-    if (!me) me = L.marker(e.latlng, { icon: L.divIcon({ className: '', html: '<div class="me-dot"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }), interactive: false }).addTo(map);
-    else me.setLatLng(e.latlng);
+    btnLoc.classList.remove('loading');
+    state.me = e.latlng;
+    if (!meDot) {
+      meAcc = L.circle(e.latlng, { radius: e.accuracy, className: 'me-acc', interactive: false }).addTo(meLayer);
+      meDot = L.marker(e.latlng, { icon: L.divIcon({ className: '', html: '<div class="me-dot"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }), interactive: false, zIndexOffset: 2000 }).addTo(meLayer);
+    } else { meDot.setLatLng(e.latlng); meAcc.setLatLng(e.latlng).setRadius(e.accuracy); }
+
+    state.items.forEach((i) => { i.dist = e.latlng.distanceTo([i.lat, i.lon]); });
+    const pool = state.visible.length ? state.visible : state.items;
+    nearest = pool.reduce((a, b) => (b.dist < a.dist ? b : a), pool[0]);
+    if (nearest) {
+      $('#nearestName').textContent = nearest.nazov;
+      $('#nearestDist').textContent = `${fmtDist(nearest.dist)} · ${fmtWalk(nearest.dist)}`;
+      $('#nearest').hidden = false;
+    }
+    render();
+    if (firstFix) {
+      firstFix = false;
+      // ak je používateľ ďaleko od Topoľčian, ukážeme len jeho polohu a najbližšiu pamiatku
+      if (nearest && nearest.dist < 20000) map.fitBounds(L.latLngBounds([e.latlng, [nearest.lat, nearest.lon]]), { padding: [80, 80], maxZoom: 17 });
+      else map.setView(e.latlng, 15);
+    }
   });
-  map.on('locationerror', () => alert('Polohu sa nepodarilo zistiť. Povoľte prístup k polohe v prehliadači.'));
+  map.on('locationerror', (e) => {
+    stopSomTu();
+    alert(e.code === 1 ? 'Prístup k polohe je zakázaný. Povoľte ho v nastaveniach prehliadača.' : 'Polohu sa nepodarilo zistiť. Skúste to znova vonku alebo so zapnutou GPS.');
+  });
+
+  // ---------- offline / PWA ----------
+  const updOnline = () => { $('#offlineBadge').hidden = navigator.onLine; };
+  window.addEventListener('online', updOnline); window.addEventListener('offline', updOnline); updOnline();
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch((e) => console.warn('SW', e)));
+  }
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; $('#btnInstall').hidden = false; });
+  window.addEventListener('appinstalled', () => { $('#btnInstall').hidden = true; installEvt = null; });
+  $('#btnInstall').addEventListener('click', async () => {
+    if (!installEvt) return;
+    installEvt.prompt();
+    await installEvt.userChoice.catch(() => {});
+    installEvt = null; $('#btnInstall').hidden = true;
+  });
 })();

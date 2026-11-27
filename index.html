@@ -6,6 +6,12 @@
   <title>Kde TO je? – Historické pamiatky mesta Topoľčany</title>
   <meta name="description" content="Interaktívna mapa historických pamiatok mesta Topoľčany. Tri prechádzkové trasy, popisy a ilustrácie pamiatok.">
   <meta name="theme-color" content="#00a0e3">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kde TO je?">
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -18,6 +24,10 @@
       <strong>Historické pamiatky</strong>
       <span>mesta Topoľčany</span>
     </div>
+    <button class="btn-install" id="btnInstall" hidden title="Nainštalovať ako aplikáciu">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Inštalovať</span>
+    </button>
     <button class="btn-icon only-mobile" id="btnList" aria-controls="sidebar" aria-expanded="false" title="Zoznam pamiatok">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <span>Zoznam</span>
@@ -48,6 +58,7 @@
             <option value="muzeum">Múzeá</option>
           </select>
           <label class="toggle"><input type="checkbox" id="showMiesta" checked> Užitočné miesta</label>
+          <label class="toggle"><input type="checkbox" id="showTrasy" checked> Trasy</label>
         </div>
 
         <p class="trail-info" id="trailInfo"></p>
@@ -64,9 +75,19 @@
 
     <section class="map-wrap">
       <div id="map" role="application" aria-label="Mapa pamiatok"></div>
-      <button class="btn-locate" id="btnLocate" title="Kde som?" aria-label="Zobraziť moju polohu">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2"/></svg>
+      <button class="btn-locate" id="btnLocate" title="Som tu – zobraziť moju polohu a najbližšiu pamiatku" aria-label="Som tu" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Som tu</span>
       </button>
+      <div class="nearest" id="nearest" hidden>
+        <button type="button" class="nearest-main" id="nearestOpen">
+          <span class="nearest-label">Najbližšia pamiatka</span>
+          <strong id="nearestName"></strong>
+          <span id="nearestDist"></span>
+        </button>
+        <button type="button" class="nearest-off" id="nearestOff" aria-label="Vypnúť režim Som tu">×</button>
+      </div>
+      <div class="offline-badge" id="offlineBadge" hidden>Offline režim</div>
     </section>
 
     <article class="detail" id="detail" aria-live="polite" hidden>

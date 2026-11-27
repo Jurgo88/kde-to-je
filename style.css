@@ -221,3 +221,46 @@ a { color: var(--cyan); }
   .topbar-title strong { white-space: nowrap; }
 }
 @media (max-width: 360px) { .topbar-title { display: none; } }
+
+/* ---------- v2: trasy, Som tu, PWA ---------- */
+.btn-locate { width: auto; height: 44px; border-radius: 22px; padding: 0 14px 0 12px; gap: 6px; display: flex; align-items: center; font-weight: 600; font-size: 14px; }
+.btn-locate[aria-pressed="true"] { background: #1a73e8; color: #fff; }
+.btn-locate.loading svg { animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+
+.nearest {
+  position: absolute; left: 12px; right: 140px; bottom: 28px; z-index: 900; max-width: 380px;
+  display: flex; align-items: stretch; background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.3); overflow: hidden;
+}
+.nearest[hidden] { display: none; }
+.nearest-main { flex: 1; min-width: 0; border: 0; background: none; text-align: left; padding: 8px 12px; display: flex; flex-direction: column; color: var(--ink); }
+.nearest-label { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: #1a73e8; font-weight: 700; }
+.nearest-main strong { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nearest-main span:last-child { font-size: 13px; color: var(--muted); }
+.nearest-off { border: 0; border-left: 1px solid var(--line); background: none; width: 40px; font-size: 22px; color: var(--muted); }
+.me-acc { fill: #1a73e8; fill-opacity: .12; stroke: #1a73e8; stroke-opacity: .4; stroke-width: 1; }
+.list .dist { flex: none; margin-left: auto; font-size: 12px; color: #1a73e8; font-weight: 600; padding-left: 6px; }
+
+.route-line { stroke-linecap: round; stroke-linejoin: round; }
+.route-tip { font-family: inherit; font-weight: 600; }
+
+.trail-card { display: flex; align-items: center; gap: 10px; margin: 12px 0 4px; padding: 10px 12px; border-radius: 10px; background: var(--soft); font-size: 13px; }
+.trail-card .bar { width: 6px; align-self: stretch; border-radius: 3px; }
+.trail-card strong { display: block; font-size: 15px; }
+.trail-card span { color: var(--muted); }
+
+.btn-install {
+  margin-left: auto; display: flex; align-items: center; gap: 6px;
+  border: 0; background: var(--cyan); color: #fff; border-radius: 8px; padding: 8px 12px; font-weight: 600; font-size: 14px;
+}
+.btn-install[hidden] { display: none; }
+.btn-install + .btn-icon { margin-left: 0; }
+.offline-badge { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 900; background: var(--ink); color: #fff; font-size: 13px; padding: 5px 12px; border-radius: 999px; }
+.offline-badge[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .nearest { bottom: 24px; right: 132px; }
+  body.has-detail .nearest { display: none; }
+  .btn-install span { display: none; }
+  .btn-install { padding: 8px; }
+}
